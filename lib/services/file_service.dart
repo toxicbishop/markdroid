@@ -29,16 +29,12 @@ class PickedMarkdownFile {
 class FileService {
   /// Pick a .md file from device storage
   Future<PickedMarkdownFile?> pickMarkdownFile() async {
-    final result = await FilePicker.platform.pickFiles(
+    final pickedFile = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: ['md', 'markdown', 'txt'],
-      allowMultiple: false,
     );
 
-    if (result == null || result.files.isEmpty) return null;
-
-    final pickedFile = result.files.first;
-    if (pickedFile.path == null) return null;
+    if (pickedFile == null || pickedFile.path == null) return null;
 
     final file = File(pickedFile.path!);
     final content = await file.readAsString();
@@ -54,16 +50,15 @@ class FileService {
 
   /// Pick multiple .md files
   Future<List<PickedMarkdownFile>> pickMultipleMarkdownFiles() async {
-    final result = await FilePicker.platform.pickFiles(
+    final pickedFiles = await FilePicker.pickFiles(
       type: FileType.custom,
       allowedExtensions: ['md', 'markdown', 'txt'],
-      allowMultiple: true,
     );
 
-    if (result == null) return [];
+    if (pickedFiles.isEmpty) return [];
 
     final files = <PickedMarkdownFile>[];
-    for (final pickedFile in result.files) {
+    for (final pickedFile in pickedFiles) {
       if (pickedFile.path == null) continue;
       final file = File(pickedFile.path!);
       final content = await file.readAsString();

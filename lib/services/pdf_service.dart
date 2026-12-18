@@ -34,10 +34,12 @@ class PdfService {
   /// Share the PDF file using system share sheet
   Future<void> sharePdf(String filePath) async {
     final file = XFile(filePath);
-    await Share.shareXFiles(
-      [file],
-      subject: 'Converted PDF',
-      text: 'PDF converted by Markdroid',
+    await SharePlus.instance.share(
+      ShareParams(
+        files: [file],
+        subject: 'Converted PDF',
+        text: 'PDF converted by Markdroid',
+      ),
     );
   }
 

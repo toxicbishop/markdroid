@@ -18,7 +18,7 @@ subprojects {
 subprojects {
     afterEvaluate {
         project.extensions.findByType<com.android.build.gradle.BaseExtension>()?.apply {
-            compileSdkVersion(36)
+            compileSdkVersion(37)
         }
     }
 }

@@ -20,7 +20,7 @@ dependencies:
 
   # File picking & storage
   file_picker: ^13.6.3
-  path_provider: ^2.1.6
+  path_provider: ^2.1.7
   permission_handler: ^13.1.1
 
   # Sharing / opening files

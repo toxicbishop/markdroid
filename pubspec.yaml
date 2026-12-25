@@ -32,7 +32,7 @@ dependencies:
   shared_preferences: ^2.5.6
   highlight: ^0.7.0
   flutter_highlight: ^0.7.0
-  google_fonts: ^8.2.1
+  google_fonts: ^9.0.0
   http: ^1.7.0
 
 dev_dependencies:
